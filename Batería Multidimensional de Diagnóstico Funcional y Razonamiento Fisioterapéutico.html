@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batería Multidimensional de Diagnóstico Funcional y Razonamiento Fisioterapéutico</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #18bc9c;
+            --accent: #3498db;
+            --bg: #f8f9fa;
+            --text: #333333;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        h2 { color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--secondary); padding-bottom: 5px; }
+        h3 { margin-top: 15px; color: #4a5568; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        /* Formulario de Datos */
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 6px;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Sistema de Pestañas */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 12px 18px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Estilos de los ítems de las escalas */
+        .item-block {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .item-block:last-child { border-bottom: none; }
+
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover { background: #cbd5e1; }
+        .option-label input { cursor: pointer; }
+
+        /* Cronómetro */
+        .chronometer {
+            background: #2d3748;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 300px;
+            margin: 15px 0;
+        }
+        .chrono-display { font-size: 2rem; font-family: monospace; margin-bottom: 10px; }
+        .chrono-btn {
+            padding: 8px 15px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-start { background: #48bb78; color: white; }
+        .btn-stop { background: #f56565; color: white; }
+        .btn-reset { background: #ed8936; color: white; }
+
+        /* Cuadro de Resultados */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ebf8ff;
+            border-left: 5px solid var(--accent);
+            border-radius: 0 5px 5px 0;
+        }
+        .result-score { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+        .result-interpretation { margin-top: 10px; text-align: justify; }
+
+        /* Botón de Integración */
+        .btn-integrate {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn-integrate:hover { background: #1a252f; }
+
+        .report-section {
+            background: #f0fff4;
+            border-left: 5px solid #38a169;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Batería Multidimensional de Diagnóstico Funcional y Razonamiento Fisioterapéutico</h1>
+        <p>Evaluación Clínica Integral Estandarizada</p>
+    </header>
+
+    <section class="card">
+        <h2>1. Identificación del Paciente y Registro Clínico</h2>
+        <div class="grid-form">
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="p-nombre" placeholder="Ej. Juan">
+            </div>
+            <div class="form-group">
+                <label>Apellidos:</label>
+                <input type="text" id="p-apellidos" placeholder="Ej. Pérez Gómez">
+            </div>
+            <div class="form-group">
+                <label>Edad:</label>
+                <input type="number" id="p-edad" min="0" placeholder="Ej. 65">
+            </div>
+            <div class="form-group">
+                <label>Ocupación:</label>
+                <input type="text" id="p-ocupacion" placeholder="Ej. Jubilado">
+            </div>
+            <div class="form-group">
+                <label>Patología / Diagnóstico Médico:</label>
+                <input type="text" id="p-patologia" placeholder="Ej. Artrosis de Rodilla Bilateral">
+            </div>
+            <div class="form-group">
+                <label>Fisioterapeuta Tratante:</label>
+                <select id="p-fisioterapeuta">
+                    <option value="">-- Seleccione un especialista --</option>
+                    <option value="Evelyn Perez">Evelyn Perez</option>
+                    <option value="Diana Nuñez">Diana Nuñez</option>
+                    <option value="Daniel Palacios">Daniel Palacios</option>
+                    <option value="Yulexy Zavala">Yulexy Zavala</option>
+                    <option value="Angelina Piña">Angelina Piña</option>
+                    <option value="Natalia Carrion">Natalia Carrion</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <nav class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'tab-lefs')">LEFS</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-sppb')">SPPB</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-tinetti')">Tinetti</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-rivermead')">Rivermead</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-fim')">FIM</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-tsc')">Timed Stair Climb</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-global')" style="background: #cbd5e1;">Interpretación Global</button>
+    </nav>
+
+    <div id="tab-lefs" class="tab-content active card">
+        <h2>Lower Extremity Functional Scale (LEFS)</h2>
+        <p>Valore el grado de dificultad que presenta para realizar las siguientes actividades debido a su problema de miembro inferior.</p>
+        <div id="lefs-items"></div>
+        <div class="result-box">
+            <div class="result-score">Puntuación LEFS: <span id="score-lefs">80</span>/80 (<span id="pct-lefs">100</span>%)</div>
+            <div class="result-interpretation" id="inter-lefs">Seleccione todas las opciones para ver la interpretación completa.</div>
+        </div>
+    </div>
+
+    <div id="tab-sppb" class="tab-content card">
+        <h2>Short Physical Performance Battery (SPPB)</h2>
+        <p>Batería de rendimiento físico que evalúa equilibrio, velocidad de marcha y fuerza de miembros inferiores.</p>
+        <div id="sppb-items"></div>
+        <div class="result-box">
+            <div class="result-score">Puntuación Total SPPB: <span id="score-sppb">0</span>/12</div>
+            <div class="result-interpretation" id="inter-sppb">Seleccione todas las opciones para ver la interpretación completa.</div>
+        </div>
+    </div>
+
+    <div id="tab-tinetti" class="tab-content card">
+        <h2>Escala de Tinetti (Equilibrio y Marcha)</h2>
+        <p>Evaluación objetiva de la capacidad de equilibrio estático/dinámico y características biomecánicas de la marcha.</p>
+        <div id="tinetti-items"></div>
+        <div class="result-box">
+            <div class="result-score">Puntuación Total Tinetti: <span id="score-tinetti">0</span>/28 (Equilibrio: <span id="sub-eq">0</span>/16 | Marcha: <span id="sub-ma">0</span>/12)</div>
+            <div class="result-interpretation" id="inter-tinetti">Seleccione todas las opciones para ver la interpretación completa.</div>
+        </div>
+    </div>
+
+    <div id="tab-rivermead" class="tab-content card">
+        <h2>Rivermead Mobility Index (RMI)</h2>
+        <p>Evaluación de la movilidad funcional en el entorno habitual, desde giros en cama hasta subir escaleras.</p>
+        <div id="rmi-items"></div>
+        <div class="result-box">
+            <div class="result-score">Puntuación RMI: <span id="score-rmi">0</span>/15</div>
+            <div class="result-interpretation" id="inter-rmi">Seleccione todas las opciones para ver la interpretación completa.</div>
+        </div>
+    </div>
+
+    <div id="tab-fim" class="tab-content card">
+        <h2>Medida de Independencia Funcional (FIM)</h2>
+        <p>Evaluación del nivel de carga de cuidados y el grado de independencia funcional en actividades motoras y cognitivas.</p>
+        <div id="fim-items"></div>
+        <div class="result-box">
+            <div class="result-score">Puntuación FIM Total: <span id="score-fim">0</span>/126</div>
+            <div class="result-interpretation" id="inter-fim">Seleccione todas las opciones para ver la interpretación completa.</div>
+        </div>
+    </div>
+
+    <div id="tab-tsc" class="tab-content card">
+        <h2>Timed Stair Climb Test (Prueba de Subida de Escaleras)</h2>
+        <p>Evaluación del tiempo requerido para ascender y descender un tramo estandarizado de escaleras (generalmente 11 a 14 escalones).</p>
+        
+        <div class="chronometer">
+            <div class="chrono-display" id="chrono-display">00:00.00</div>
+            <button class="chrono-btn btn-start" onclick="startChrono()">Iniciar</button>
+            <button class="chrono-btn btn-stop" onclick="stopChrono()">Detener</button>
+            <button class="chrono-btn btn-reset" onclick="resetChrono()">Reiniciar</button>
+        </div>
+
+        <div class="form-group" style="max-width: 300px; margin-bottom: 20px;">
+            <label>Tiempo registrado (segundos):</label>
+            <input type="number" id="tsc-time" step="0.01" min="0" oninput="calculateTSC()" placeholder="Ej. 12.5">
+        </div>
+
+        <div class="item-block">
+            <label style="font-weight: bold; color: var(--primary);">Uso de Pasamanos / Ayuda técnica de asistencia:</label>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="tsc-assist" value="0" checked onchange="calculateTSC()"> No utiliza pasamanos (Independencia motora pura)</label>
+                <label class="option-label"><input type="radio" name="tsc-assist" value="1" onchange="calculateTSC()"> Utiliza pasamanos de apoyo de manera unilateral</label>
+                <label class="option-label"><input type="radio" name="tsc-assist" value="2" onchange="calculateTSC()"> Requiere asistencia física / Supervisión cercana de un tercero</label>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-score">Análisis Kinemático TSC: <span id="score-tsc">-</span> segundos</div>
+            <div class="result-interpretation" id="inter-tsc">Ingrese un tiempo en el campo o use el cronómetro para desplegar la interpretación fisioterapéutica detallada.</div>
+        </div>
+    </div>
+
+    <div id="tab-global" class="tab-content card">
+        <h2>Razonamiento Fisioterapéutico e Interpretación Global Integrada</h2>
+        <p>Haga clic en el siguiente botón para correlacionar la información sindrómica, funcional y de rendimiento motor recolectada en todos los instrumentos digitales.</p>
+        <button class="btn-integrate" onclick="generateGlobalReport()">Generar Diagnóstico Funcional Integrado</button>
+        
+        <div id="global-report-output" class="report-section" style="display: none;">
+            </div>
+    </div>
+</div>
+
+<script>
+    // --- LÓGICA DE PESTAÑAS ---
+    function openTab(evt, tabId) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) contents[i].className = contents[i].className.replace(" active", "");
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) buttons[i].className = buttons[i].className.replace(" active", "");
+        document.getElementById(tabId).className += " active";
+        evt.currentTarget.className += " active";
+    }
+
+    // --- BASE DE DATOS DE ÍTEMS ---
+    const lefsItems = [
+        "Cualquier actividad laboral o escolar habitual.", "Cualquier actividad recreativa o deportiva habitual.",
+        "Agacharse o ponerse de cuclillas.", "Levantar un objeto pesado del suelo.",
+        "Caminar un kilómetro (aprox. 10 manzanas).", "Caminar una manzana (aprox. 100 metros).",
+        "Subir o bajar escaleras.", "Caminar sobre terreno irregular.",
+        "Estar de pie durante 1 hora.", "Sentarse durante 1 hora.",
+        "Entrar o salir de un coche.", "Caminar distancias cortas.",
+        "Ponerse los calcetines o zapatos.", "Darse la vuelta en la cama.",
+        "Hacer tareas domésticas pesadas.", "Hacer tareas domésticas ligeras.",
+        "Actividades de la vida diaria que requieran saltar o pivotar.", "Correr sobre terreno llano.",
+        "Hacer giros rápidos o cambios de dirección corriendo.", "Hacer cola / Esperar de pie."
+    ];
+
+    const sppbItems = [
+        { title: "A. Prueba de Equilibrio en Bipedestación de Pies Juntos (Mantener 10 segundos)", options: ["No lo logra / < 10 segundos (0 pts)", "Logra mantener la posición por 10 segundos completos (1 pt)"] },
+        { title: "B. Prueba de Equilibrio en Posición de Semi-Tándem (Mantener 10 segundos)", options: ["No lo logra / < 10 segundos (0 pts)", "Logra mantener la posición por 10 segundos completos (1 pt)"] },
+        { title: "C. Prueba de Equilibrio en Posición de Tándem Completo (Mantener 10 segundos)", options: ["No lo logra o aguanta < 3 segundos (0 pts)", "Mantiene entre 3 y 9.99 segundos (1 pt)", "Mantiene los 10 segundos completos (2 pts)"] },
+        { title: "D. Velocidad de la Marcha (Tiempo en recorrer 4 metros planos)", options: ["Incapaz de completar la caminata (0 pts)", "Más de 8.70 segundos (1 pt)", "De 6.21 a 8.70 segundos (2 pts)", "De 4.82 a 6.20 segundos (3 pts)", "Menos de 4.82 segundos (4 pts)"] },
+        { title: "E. Prueba de Levantarse de la Silla de Forma Consecutiva (5 repeticiones seguidas sin usar brazos)", options: ["Incapaz de completar o tarda más de 60 segundos (0 pts)", "Mayor a 16.70 segundos (1 pt)", "De 13.70 a 16.69 segundos (2 pts)", "De 11.20 a 13.69 segundos (3 pts)", "Menor o igual a 11.19 segundos (4 pts)"] }
+    ];
+
+    const tinettiItems = [
+        // Equilibrio (9 items)
+        { title: "1. Equilibrio en Silla (Sedestación)", options: ["Se desliza o se inclina, inestabilidad marcada (0)", "Estable, seguro, alineación postural correcta (1)"], cat:"eq" },
+        { title: "2. Acción de Levantarse de la Silla", options: ["Incapaz sin ayuda asistida (0)", "Consigue levantarse utilizando los brazos como apoyo primario (1)", "Se levanta de forma limpia y fluida sin auxilio de extremidades superiores (2)"], cat:"eq" },
+        { title: "3. Intentos para Levantarse de la Silla", options: ["Incapaz de lograrlo sin ayuda multifactorial (0)", "Consigue levantarse pero requiere de múltiples intentos propulsivos (1)", "Logra la bipedestación de manera efectiva en el primer intento (2)"], cat:"eq" },
+        { title: "4. Equilibrio Inmediato tras Levantarse (Primeros 5 segundos)", options: ["Inestable, tambalea, manifiesta oscilaciones o requiere apoyo (0)", "Estable pero utiliza andador/bastón o oscila levemente (1)", "Estable, bipedestación firme y simétrica sin soportes (2)"], cat:"eq" },
+        { title: "5. Equilibrio en Bipedestación Prolongada (Pies juntos)", options: ["Inestable, base de sustentación excesivamente amplia o balanceo (0)", "Estable pero con base de sustentación abierta > 10 cm o soporte mecánico (1)", "Base de sustentación estrecha, pies juntos, estabilidad absoluta sin apoyos (2)"], cat:"eq" },
+        { title: "6. Prueba de Empuje (Tutor empuja levemente 3 veces en el esternón del paciente con pies juntos)", options: ["Comienza a caerse, requiere soporte reactivo inmediato del terapeuta (0)", "Oscila de forma pronunciada, desplaza pies para recuperar balance (1)", "Se mantiene firme, reacción refleja defensiva adecuada sin desplazamiento (2)"], cat:"eq" },
+        { title: "7. Ojos Cerrados (En bipedestación estática con pies juntos)", options: ["Inestable, pérdida del eje vertical o apertura reactiva de ojos (0)", "Estable y seguro, mantiene la posición sin oscilaciones críticas (1)"], cat:"eq" },
+        { title: "8. Giro de 360 Grados Alrededor de un Punto", options: ["Pasos discontinuos, descoordinados o inestabilidad notable (0)", "Pasos continuos pero manifiesta rigidez corporal o requiere apoyo (1)", "Giro fluido, pasos continuos y estables, control de centro de gravedad (2)"], cat:"eq" },
+        { title: "9. Acción de Sentarse (Control excéntrico)", options: ["Inseguro, calcula mal la distancia o se deja caer bruscamente (0)", "Utiliza activamente los brazos o realiza un descenso controlado pero rígido (1)", "Fluido, excelente control excéntrico de cuádriceps, suave y seguro (2)"], cat:"eq" },
+        // Marcha (7 items)
+        { title: "10. Iniciación de la Marcha (Inmediatamente al dar la orden de avanzar)", options: ["Manifiesta vacilación, congelación o múltiples intentos para arrancar (0)", "Inicia el avance de inmediato, sin vacilaciones de trayectoria (1)"], cat:"ma" },
+        { title: "11. Longitud y Altura del Paso (Movimiento de oscilación del pie derecho)", options: ["El pie derecho no supera al izquierdo en la fase de avance o arrastra (0)", "El pie derecho supera al izquierdo con longitud adecuada, y despeja el suelo por completo (1)"], cat:"ma" },
+        { title: "12. Longitud y Altura del Paso (Movimiento de oscilación del pie izquierdo)", options: ["El pie izquierdo no supera al derecho en el avance o arrastra la zapatilla (0)", "El pie izquierdo supera al derecho con longitud adecuada, y despeja el suelo por completo (1)"], cat:"ma" },
+        { title: "13. Simetría del Paso (Comparación de distancias)", options: ["La longitud de los pasos de ambos pies es visiblemente desigual (0)", "Pasos de longitud simétrica y constante durante el trayecto (1)"], cat:"ma" },
+        { title: "14. Continuidad de los Pasos durante el Recorrido", options: ["Interrupciones, paradas intermitentes o pérdida de la cadencia fluida (0)", "Pasos continuos, rítmicos y encadenados de forma óptima (1)"], cat:"ma" },
+        { title: "15. Desviación de la Trayectoria Marcada (Línea recta de 3 metros)", options: ["Desviación severa de la línea central, marcha en zigzag o asimétrica (0)", "Desviación moderada o utiliza asistencia mecánica para mantener dirección (1)", "Trayectoria rectilínea impecable sin desviaciones laterales (2)"], cat:"ma" },
+        { title: "16. Estabilidad del Tronco durante la Marcha", options: ["Marcada oscilación lateral, flexión de tronco o requiere ayuda asistida (0)", "Flexión de rodillas/tronco o balanceo pero sin pérdida de equilibrio (1)", "Tronco erguido, marcha estable, balanceo recíproco de brazos integrado (2)"], cat:"ma" }
+    ];
+
+    const rmiItems = [
+        "1. Giros en la cama: ¿Puede girar de decúbito supino a lateral sin ayuda técnica ni humana?",
+        "2. De tumbado a sentado: ¿Pasa de decúbito supino a posición de sentado al borde de la cama por sí solo?",
+        "3. Equilibrio en sedestación: ¿Mantiene la posición de sentado al borde de la cama sin apoyo de manos por 10 seg?",
+        "4. De sentado a bipedestación: ¿Consigue ponerse de pie desde una silla común sin usar los brazos?",
+        "5. Bipedestación estática: ¿Se mantiene de pie de manera autónoma durante al menos 10 segundos sin apoyos?",
+        "6. Transferencias: ¿Consigue trasladarse desde una silla de ruedas a la cama y viceversa sin ninguna ayuda?",
+        "7. Marcha en interiores: ¿Puede caminar de forma independiente 10 metros dentro del hogar (con/sin bastón)?",
+        "8. Desplazamiento en escaleras: ¿Es capaz de subir y bajar un tramo de escaleras sin ayuda física de terceros?",
+        "9. Marcha en exteriores: ¿Camina de forma independiente por superficies lisas exteriores (aceras) al menos 50 metros?",
+        "10. Marcha en terreno irregular: ¿Puede caminar sobre césped, gravilla, rampas o adoquines de forma segura?",
+        "11. Recoger un objeto del suelo: ¿Si se le cae un objeto, se agacha a recogerlo y se incorpora solo?",
+        "12. Salir al entorno social: ¿Logra caminar distancias mayores (como 500 metros) fuera de la casa de forma autónoma?",
+        "13. Sortear obstáculos: ¿Puede caminar sorteando obstáculos en el suelo o subir bordillos de aceras sin ayuda?",
+        "14. Levantarse tras una caída: ¿Si se cae al suelo de rodillas o supino, es capaz de levantarse sin ayuda humana?",
+        "15. Baño / Ducha: ¿Puede entrar y salir de la bañera o zona de ducha y realizar transferencias de forma autónoma?"
+    ];
+
+    const fimItems = [
+        // Motor
+        { title: "1. Alimentación (Uso de cubiertos, llevar comida a boca, masticar y deglutir)", cat: "mot" },
+        { title: "2. Arreglo Personal (Lavado de manos, cara, peinado, afeitado/maquillaje)", cat: "mot" },
+        { title: "3. Baño/Higiene Corporal (Lavado y secado desde el cuello hasta los pies)", cat: "mot" },
+        { title: "4. Vestido de la mitad superior del cuerpo (Ropa por encima de la cintura)", cat: "mot" },
+        { title: "5. Vestido de la mitad inferior del cuerpo (Pantalones, calcetines, zapatos)", cat: "mot" },
+        { title: "6. Aseo perineal / Higiene en el Inodoro (Limpieza post-evacuación)", cat: "mot" },
+        { title: "7. Control de la Vejiga (Continencia urinaria y manejo de dispositivos)", cat: "mot" },
+        { title: "8. Control de los Esfínteres / Intestino (Continencia fecal y manejo de enemas)", cat: "mot" },
+        { title: "9. Transferencia: Cama, Silla, Silla de Ruedas (Paso de una superficie a otra)", cat: "mot" },
+        { title: "10. Transferencia: Inodoro (Sentarse y levantarse del inodoro)", cat: "mot" },
+        { title: "11. Transferencia: Bañera o Ducha (Entrada y salida del área de baño)", cat: "mot" },
+        { title: "12. Locomoción: Caminar o silla de ruedas (Desplazamiento regular)", cat: "mot" },
+        { title: "13. Locomoción: Escaleras (Subir y bajar tramos de 12 a 14 peldaños)", cat: "mot" },
+        // Cognitivo
+        { title: "14. Comprensión (Entendimiento del lenguaje auditivo o visual)", cat: "cog" },
+        { title: "15. Expresión (Expresar lenguaje verbal o gestual con claridad)", cat: "cog" },
+        { title: "16. Interacción Social (Relación adecuada con personal, familiares y pacientes)", cat: "cog" },
+        { title: "17. Resolución de Problemas (Tomar decisiones financieras, médicas y cotidianas)", cat: "cog" },
+        { title: "18. Memoria (Reconocimiento de caras, tareas comunes e instrucciones)", cat: "cog" }
+    ];
+
+    // --- GENERACIÓN DINÁMICA DE INTERFACES EN EL DOM ---
+    window.onload = function() {
+        // Inicializar LEFS
+        const lefsContainer = document.getElementById("lefs-items");
+        lefsItems.forEach((item, index) => {
+            lefsContainer.innerHTML += `
+                <div class="item-block">
+                    <p><strong>${index + 1}. ${item}</strong></p>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="lefs-${index}" value="0" onchange="calculateLEFS()"> Dificultad extrema / imposible (0)</label>
+                        <label class="option-label"><input type="radio" name="lefs-${index}" value="1" onchange="calculateLEFS()"> Dificultad considerable (1)</label>
+                        <label class="option-label"><input type="radio" name="lefs-${index}" value="2" onchange="calculateLEFS()"> Dificultad moderada (2)</label>
+                        <label class="option-label"><input type="radio" name="lefs-${index}" value="3" onchange="calculateLEFS()"> Dificultad ligera (3)</label>
+                        <label class="option-label"><input type="radio" name="lefs-${index}" value="4" checked onchange="calculateLEFS()"> Sin dificultad (4)</label>
+                    </div>
+                </div>`;
+        });
+
+        // Inicializar SPPB
+        const sppbContainer = document.getElementById("sppb-items");
+        sppbItems.forEach((item, index) => {
+            let optionsHtml = '';
+            item.options.forEach((opt, oIdx) => {
+                const val = parseInt(opt.match(/\d+/)[0]);
+                optionsHtml += `<label class="option-label"><input type="radio" name="sppb-${index}" value="${val}" ${oIdx===0?'checked':''} onchange="calculateSPPB()"> ${opt}</label>`;
+            });
+            sppbContainer.innerHTML += `
+                <div class="item-block">
+                    <p><strong>${item.title}</strong></p>
+                    <div class="options-group">${optionsHtml}</div>
+                </div>`;
+        });
+
+        // Inicializar Tinetti
+        const tinettiContainer = document.getElementById("tinetti-items");
+        tinettiItems.forEach((item, index) => {
+            let optionsHtml = '';
+            item.options.forEach((opt, oIdx) => {
+                optionsHtml += `<label class="option-label"><input type="radio" name="tinetti-${index}" value="${oIdx}" ${oIdx===0?'checked':''} onchange="calculateTinetti()"> ${opt}</label>`;
+            });
+            tinettiContainer.innerHTML += `
+                <div class="item-block">
+                    <p><strong>${item.title}</strong></p>
+                    <div class="options-group">${optionsHtml}</div>
+                </div>`;
+        });
+
+        // Inicializar Rivermead
+        const rmiContainer = document.getElementById("rmi-items");
+        rmiItems.forEach((item, index) => {
+            rmiContainer.innerHTML += `
+                <div class="item-block">
+                    <p><strong>${item}</strong></p>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="rmi-${index}" value="0" checked onchange="calculateRMI()"> No lo consigue / Falla (0)</label>
+                        <label class="option-label"><input type="radio" name="rmi-${index}" value="1" onchange="calculateRMI()"> Lo realiza con éxito de forma autónoma (1)</label>
+                    </div>
+                </div>`;
+        });
+
+        // Inicializar FIM
+        const fimContainer = document.getElementById("fim-items");
+        fimItems.forEach((item, index) => {
+            fimContainer.innerHTML += `
+                <div class="item-block">
+                    <p><strong>${item.title}</strong></p>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="1" checked onchange="calculateFIM()"> 1: Asistencia Total (&lt;25% esfuerzo)</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="2" onchange="calculateFIM()"> 2: Asistencia Máxima (25-49%)</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="3" onchange="calculateFIM()"> 3: Asistencia Moderada (50-74%)</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="4" onchange="calculateFIM()"> 4: Asistencia Mínima (75-99%)</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="5" onchange="calculateFIM()"> 5: Supervisión o Configuración</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="6" onchange="calculateFIM()"> 6: Independencia Modificada (Ayuda técnica)</label>
+                        <label class="option-label"><input type="radio" name="fim-${index}" value="7" onchange="calculateFIM()"> 7: Independencia Completa (Seguro y a tiempo)</label>
+                    </div>
+                </div>`;
+        });
+
+        // Ejecutar cálculos basales iniciales
+        calculateLEFS(); calculateSPPB(); calculateTinetti(); calculateRMI(); calculateFIM();
+    };
+
+    // --- CÁLCULOS LOGICIALES E INTERPRETACIÓN EXTENSA ---
+
+    function calculateLEFS() {
+        let total = 0;
+        for(let i=0; i<20; i++) {
+            const rads = document.getElementsByName(`lefs-${i}`);
+            rads.forEach(r => { if(r.checked) total += parseInt(r.value); });
+        }
+        const pct = Math.round((total / 80) * 100);
+        document.getElementById("score-lefs").innerText = total;
+        document.getElementById("pct-lefs").innerText = pct;
+
+        let inter = "";
+        if (total >= 70) inter = `<strong>Funcionalidad Excelente (Déficit Mínimo: ${100-pct}%):</strong> El paciente demuestra una capacidad funcional óptima en extremidades inferiores. Es capaz de tolerar demandas mecánicas de alta intensidad, tales como bipedestación prolongada, carreras con cambios de dirección y saltos, sin manifestaciones clínicas limitantes. El pronóstico de reintegración a actividades ocupacionales complejas es altamente favorable.`;
+        else if (total >= 40) inter = `<strong>Limitación Funcional Moderada (Déficit: ${100-pct}%):</strong> El paciente exhibe restricciones significativas en actividades de alta demanda propioceptiva y de fuerza (correr, saltos, cuclillas) y limitaciones tolerables en actividades cotidianas (caminar distancias medias o subir tramos continuos de escaleras). Se evidencia la necesidad de un abordaje de fortalecimiento segmentario, reacondicionamiento motor y mejora de la resistencia muscular.`;
+        else inter = `<strong>Limitación Funcional Severa (Déficit Crítico: ${100-pct}%):</strong> Pérdida masiva del estatus cinemático del miembro inferior. Existe una inhabilidad severa para ejecutar transferencias básicas como subir al coche o colocarse el calzado, y un confinamiento o restricción masiva en la deambulación diaria. El plan terapéutico debe priorizar el manejo del dolor, la ganancia de rangos articulares pasivos/activos asistidos y la reeducación primaria de transferencias de carga.`;
+        
+        document.getElementById("inter-lefs").innerHTML = inter;
+    }
+
+    function calculateSPPB() {
+        let total = 0;
+        for(let i=0; i<5; i++) {
+            const rads = document.getElementsByName(`sppb-${i}`);
+            rads.forEach(r => { if(r.checked) total += parseInt(r.value); });
+        }
+        document.getElementById("score-sppb").innerText = total;
+
+        let inter = "";
+        if (total >= 10) inter = `<strong>Rendimiento Físico Conservado (Puntuación: ${total}/12):</strong> Bajo riesgo de caídas y de fragilidad física. El paciente posee niveles de fuerza muscular y velocidad de marcha óptimos según los estándares de salud geriátrica y neuro-motora. Se recomienda un programa preventivo enfocado en mantener la potencia muscular.`;
+        else if (total >= 7) inter = `<strong>Rendimiento Físico Moderadamente Limitado / Fragilidad Intermedia (Puntuación: ${total}/12):</strong> Se identifica un riesgo clínico intermedio de caídas accidentales y de pérdida de autonomía física a mediano plazo. Existe debilidad incipiente en cuádriceps y/o sutiles trastornos balance-coordinación. Precisa intervención orientada a optimizar el torque muscular y reacciones posturales.`;
+        else inter = `<strong>Rendimiento Físico Muy Bajo / Fragilidad Severa (Puntuación: ${total}/12):</strong> Riesgo crítico y extremadamente elevado de sufrir caídas, hospitalizaciones recurrentes e institucionalización. Indica una sarcopenia o deterioro neuromotor avanzado que afecta de forma directa el control bi-podal del centro de gravedad. Es imperativo un programa intensivo de fisioterapia motora y prescripción de ayudas técnicas de descarga.`;
+
+        document.getElementById("inter-sppb").innerHTML = inter;
+    }
+
+    function calculateTinetti() {
+        let eq = 0; let ma = 0;
+        tinettiItems.forEach((item, index) => {
+            const rads = document.getElementsByName(`tinetti-${index}`);
+            rads.forEach(r => {
+                if(r.checked) {
+                    if(item.cat === "eq") eq += parseInt(r.value);
+                    else ma += parseInt(r.value);
+                }
+            });
+        });
+        const total = eq + ma;
+        document.getElementById("score-tinetti").innerText = total;
+        document.getElementById("sub-eq").innerText = eq;
+        document.getElementById("sub-ma").innerText = ma;
+
+        let inter = "";
+        if (total >= 24) inter = `<strong>Bajo Riesgo de Caídas (${total}/28):</strong> El control neuromuscular estático (equilibrio) y las fases de apoyo/oscilación (marcha) guardan simetría biomecánica adecuada. El paciente cuenta con un patrón cinemático estable capaz de amortiguar perturbaciones sutiles del entorno habitual.`;
+        else if (total >= 19) inter = `<strong>Riesgo Moderado de Caídas (${total}/28):</strong> El paciente presenta asimetrías cinemáticas detectables, tales como balanceo trancal o disminución en la altura del paso. Existe propensión a tropiezos en terrenos con relieves o durante giros corporales cerrados. Requiere reentrenamiento del control vestibular y fortalecimiento de estabilizadores de tobillo y cadera.`;
+        else inter = `<strong>Alto Riesgo de Caídas (${total}/28):</strong> Defecto severo de la locomoción y la estabilidad postural general. El paciente presenta un colapso inminente de sus mecanismos compensatorios reflejos ante perturbaciones. La marcha es altamente irregular (asimetrías, arrastre de pies) y las transferencias de peso corporal ponen en peligro la integridad física. Requiere supervisión médica permanente y uso estricto de aditamentos ortésicos.`;
+
+        document.getElementById("inter-tinetti").innerHTML = inter;
+    }
+
+    function calculateRMI() {
+        let total = 0;
+        for(let i=0; i<15; i++) {
+            const rads = document.getElementsByName(`rmi-${i}`);
+            rads.forEach(r => { if(r.checked) total += parseInt(r.value); });
+        }
+        document.getElementById("score-rmi").innerText = total;
+
+        let inter = "";
+        if (total >= 12) inter = `<strong>Alta Movilidad Funcional e Independencia Comunitaria (${total}/15):</strong> El paciente es capaz de operar en su micro y macroentorno sin depender de asistencia humana externa. Puede sortear desniveles, terrenos rústicos e incluso reaccionar con éxito a caídas previas.`;
+        else if (total >= 6) inter = `<strong>Movilidad Restringida al Entorno Domiciliario (${total}/15):</strong> Capacidad de locomoción efectiva en espacios cerrados y controlados, pero manifiesta deficiencias estructurales al interactuar con el exterior (rampas pronunciadas, largas distancias comunitarias). Requiere adaptaciones del entorno domiciliario y terapia de marcha en exteriores.`;
+        else inter = `<strong>Dependencia Severa de la Movilidad (${total}/15):</strong> Confinamiento severo en cama o sillón de descanso. El paciente posee serias dificultades mecánicas incluso para ejecutar giros o transferirse de forma independiente. Demanda asistencia física constante para el desarrollo de actividades básicas cotidianas.`;
+
+        document.getElementById("inter-rmi").innerHTML = inter;
+    }
+
+    function calculateFIM() {
+        let total = 0;
+        for(let i=0; i<18; i++) {
+            const rads = document.getElementsByName(`fim-${i}`);
+            rads.forEach(r => { if(r.checked) total += parseInt(r.value); });
+        }
+        document.getElementById("score-fim").innerText = total;
+
+        let inter = "";
+        if (total >= 108) inter = `<strong>Independencia Funcional Completa o Modificada (${total}/126):</strong> El paciente demanda nula o mínima carga de cuidados de terceras personas. Sus habilidades motoras corporales y esferas cognitivas superiores (expresión, memoria, resolución de problemas) están alineadas para permitir un autocuidado seguro.`;
+        else if (total >= 54) inter = `<strong>Dependencia Moderada / Nivel de Carga Leve-Medio (${total}/126):</strong> El sujeto requiere de asistencia en un rango del 25% al 50% para la ejecución de sus actividades funcionales (por ejemplo, requiere supervisión en transferencias de baño o ayuda en el vestido inferior). Es viable plantear objetivos de autonomía parcial.`;
+        else inter = `<strong>Dependencia Severa-Máxima / Carga de Cuidado Absoluta (${total}/126):</strong> El paciente contribuye con menos del 25% del esfuerzo total necesario para mantener su homeostasis funcional diaria. Representa un estado clínico complejo con requerimiento obligatorio de cuidadores permanentes para suplir tareas biológicas e higiénicas primarias.`;
+
+        document.getElementById("inter-fim").innerHTML = inter;
+    }
+
+    function calculateTSC() {
+        const timeInput = document.getElementById("tsc-time").value;
+        const assistVal = document.querySelector('input[name="tsc-assist"]:checked').value;
+        
+        if(!timeInput || timeInput <= 0) {
+            document.getElementById("score-tsc").innerText = "-";
+            document.getElementById("inter-tsc").innerText = "Ingrese un tiempo válido.";
+            return;
+        }
+
+        const secs = parseFloat(timeInput);
+        document.getElementById("score-tsc").innerText = secs.toFixed(2);
+
+        let inter = `<strong>Tiempo Registrado:</strong> ${secs} seg. <br>`;
+        if(assistVal === "1") inter += "<em>*Uso de asistencia mecánica unilateral documentada (pasamanos).</em><br>";
+        if(assistVal === "2") inter += "<em>*Requiere asistencia física/supervisión por riesgo de colapso.</em><br>";
+
+        if (secs < 10) inter += `<strong>Interpretación: Rendimiento Cardiorrespiratorio y Motor Óptimo.</strong> Potencia concéntrica/excéntrica de cuádriceps y glúteos altamente conservada. Tolerancia al esfuerzo físico adecuada, compatible con actividades comunitarias de alta demanda funcional cardiovascular y neuromuscular.`;
+        else if (secs <= 20) inter += `<strong>Interpretación: Eficiencia Motora Disminuida / Fatiga Incipiente.</strong> Se observa una ralentización en la fase de propulsión concéntrica o inestabilidad en el control excéntrico de descenso. Sugiere descondicionamiento físico aeróbico crónico o patología osteoarticular activa que limita la cadencia del paso.`;
+        else inter += `<strong>Interpretación: Déficit Motor Severo y Riesgo de Caída en Desniveles.</strong> Tiempo marcadamente patológico que denota una claudicación muscular masiva o miedo limitante al plano inclinado (fobia a caídas). Existe una reserva funcional cardiovascular reducida y franca alteración en la fuerza de empuje de tríceps sural y extensores de rodilla.`;
+
+        document.getElementById("inter-tsc").innerHTML = inter;
+    }
+
+    // --- LÓGICA DEL CRONÓMETRO ---
+    let chronoTime = 0;
+    let chronoInterval = null;
+
+    function startChrono() {
+        if(chronoInterval) return;
+        let startTime = Date.now() - chronoTime;
+        chronoInterval = setInterval(() => {
+            chronoTime = Date.now() - startTime;
+            displayChrono();
+        }, 10);
+    }
+
+    function stopChrono() {
+        clearInterval(chronoInterval);
+        chronoInterval = null;
+        // Transferir el tiempo al input numérico automáticamente en segundos
+        const secs = chronoTime / 1000;
+        document.getElementById("tsc-time").value = secs.toFixed(2);
+        calculateTSC();
+    }
+
+    function resetChrono() {
+        clearInterval(chronoInterval);
+        chronoInterval = null;
+        chronoTime = 0;
+        displayChrono();
+        document.getElementById("tsc-time").value = "";
+        calculateTSC();
+    }
+
+    function displayChrono() {
+        let totalDisplaySecs = chronoTime / 1000;
+        let mins = Math.floor(totalDisplaySecs / 60);
+        let secs = Math.floor(totalDisplaySecs % 60);
+        let ms = Math.floor((chronoTime % 1000) / 10);
+
+        mins = mins < 10 ? '0' + mins : mins;
+        secs = secs < 10 ? '0' + secs : secs;
+        ms = ms < 10 ? '0' + ms : ms;
+
+        document.getElementById("chrono-display").innerText = `${mins}:${secs}.${ms}`;
+    }
+
+    // --- RAZONAMIENTO CLÍNICO E INTEGRACIÓN GLOBAL ---
+    function generateGlobalReport() {
+        // Datos del Paciente
+        const nom = document.getElementById("p-nombre").value || "[No Registrado]";
+        const ape = document.getElementById("p-apellidos").value || "[No Registrado]";
+        const edad = document.getElementById("p-edad").value || "[N/A]";
+        const ocu = document.getElementById("p-ocupacion").value || "[No Registrada]";
+        const pat = document.getElementById("p-patologia").value || "[No Diagnosticada]";
+        const fis = document.getElementById("p-fisioterapeuta").value || "[No Asignado]";
+
+        // Captura de Puntajes Actuales
+        const sLefs = parseInt(document.getElementById("score-lefs").innerText);
+        const sSppb = parseInt(document.getElementById("score-sppb").innerText);
+        const sTinetti = parseInt(document.getElementById("score-tinetti").innerText);
+        const sRmi = parseInt(document.getElementById("score-rmi").innerText);
+        const sFim = parseInt(document.getElementById("score-fim").innerText);
+        const sTsc = document.getElementById("score-tsc").innerText;
+
+        // Algoritmo de correlación diagnóstica (Razonamiento Fisioterapéutico)
+        let diagnosticoSindromico = "";
+        let lineamientosPlan = "";
+
+        if (sSppb < 7 || sTinetti < 19 || sFim < 54) {
+            diagnosticoSindromico = "Síndrome de Fragilidad Avanzado con Alto Riesgo de Caídas e Independencia Severamente Coartada.";
+            lineamientosPlan = "* Fase Inicial: Control del dolor, reclutamiento muscular isométrico y transferencias guiadas en cama-silla.<br>* Estabilización: Reentrenamiento del equilibrio estático con biofeedback visual y adaptación ortésica.<br>* Seguridad: Modificaciones urgentes del hogar eliminando barreras arquitectónicas.";
+        } else if (sSppb <= 9 || sTinetti <= 23 || sLefs < 70) {
+            diagnosticoSindromico = "Déficit Funcional Moderado con Alteraciones Biomecánicas Dinámicas y Riesgo Intermedio de Tropiezos.";
+            lineamientosPlan = "* Prescripción: Fortalecimiento excéntrico en cadena cinética cerrada de miembros inferiores.<br>* Control Motor: Ejercicios de agilidad basal, entrenamiento de la velocidad de marcha y reeducación del gesto en escaleras.<br>* Resistencia: Acondicionamiento aeróbico controlado de baja intensidad.";
+        } else {
+            diagnosticoSindromico = "Estatus Funcional Conservado con Restricciones Menores / Enfoque Preventivo-Ergonómico.";
+            lineamientosPlan = "* Optimización: Programas de pliometría leve, potenciación muscular generalizada y mantenimiento propioceptivo.<br>* Ergonomía: Higiene postural orientada a sus actividades laborales u ocupacionales descritas.";
+        }
+
+        const htmlOutput = `
+            <h3>INFORME CLÍNICO DE DIAGNÓSTICO INTEGRADO</h3>
+            <hr style="margin: 10px 0; border-color: #38a169;">
+            <p><strong>Paciente:</strong> ${nom} ${ape} | <strong>Edad:</strong> ${edad} años | <strong>Ocupación:</strong> ${ocu}</p>
+            <p><strong>Patología Médica de Base:</strong> ${pat}</p>
+            <p><strong>Fisioterapeuta Evaluador:</strong> ${fis}</p>
+            
+            <h4 style="margin-top:15px; color:#2f855a;">1. Resumen Métrico Multidimensional</h4>
+            <table style="width:100%; margin-top:5px; border-collapse:collapse; background:white;">
+                <tr style="background:#e6fffa;"><th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Instrumento</th><th style="border:1px solid #cbd5e1; padding:8px; text-align:center;">Puntaje</th><th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Estatus Funcional</th></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">LEFS (Miembro Inferior)</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sLefs}/80</td><td style="border:1px solid #cbd5e1; padding:8px;">Capacidad segmental local del miembro inferior.</td></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">SPPB (Batería Geriátrica)</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sSppb}/12</td><td style="border:1px solid #cbd5e1; padding:8px;">Rendimiento físico global y fragilidad.</td></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">TINETTI (Balance/Marcha)</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sTinetti}/28</td><td style="border:1px solid #cbd5e1; padding:8px;">Riesgo cinemático intrínseco de caídas.</td></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">RIVERMEAD (Movilidad)</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sRmi}/15</td><td style="border:1px solid #cbd5e1; padding:8px;">Movilidad efectiva en entornos reales.</td></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">FIM (Independencia)</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sFim}/126</td><td style="border:1px solid #cbd5e1; padding:8px;">Nivel de autonomía y carga de cuidados.</td></tr>
+                <tr><td style="border:1px solid #cbd5e1; padding:8px;">TIMED STAIR CLIMB</td><td style="border:1px solid #cbd5e1; padding:8px; text-align:center; font-weight:bold;">${sTsc} s</td><td style="border:1px solid #cbd5e1; padding:8px;">Potencia muscular y capacidad cardiovascular.</td></tr>
+            </table>
+
+            <h4 style="margin-top:15px; color:#2f855a;">2. Razonamiento Clínico Fisioterapéutico Integrado</h4>
+            <p style="text-align:justify;">Basado en la interrelación de los hallazgos métricos, el paciente presenta un cuadro clínico catalogado como: <strong>${diagnosticoSindromico}</strong>. La debilidad en la musculatura periférica local (constatada por la escala LEFS y el test TSC) genera una traducción directa sobre el patrón cinemático de la marcha y balance (puntuación Tinetti), lo cual impacta en sus niveles funcionales dentro y fuera del hogar (Rivermead Index), configurando un nivel de asistencia cuantificado detalladamente por la escala FIM.</p>
+
+            <h4 style="margin-top:15px; color:#2f855a;">3. Lineamientos Prioritarios para el Plan de Intervención</h4>
+            <p style="background: #ffffff; padding: 10px; border-radius: 5px; border: 1px solid #cbd5e1;">${lineamientosPlan}</p>
+        `;
+
+        const outBox = document.getElementById("global-report-output");
+        outBox.innerHTML = htmlOutput;
+        outBox.style.display = "block";
+        outBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
